@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+	<title>Orgullo Patrio 3D - Experiencia Inmersiva</title>
+	<link rel="stylesheet" href="style.css">
+	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+	<canvas id="bokeh-canvas"></canvas>
+	
+	<div class="liquid-overlay"></div>
+
+	<div class="main-container">
+		
+		<div id="screen-start" class="glass-panel intro-panel" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2">
+			<div class="panel-content">
+				<h1 class="layers-title" data-text="Orgullo Patrio">
+					<span class="layer-1">Orgullo Patrio</span>
+					<span class="layer-2">Orgullo Patrio</span>
+				</h1>
+				<p class="deep-text">Iniciando motor inmersivo de Símbolos Nacionales...</p>
+				<button id="btn-start" class="btn-morph">
+					<span class="btn-text">Entrar al Sistema</span>
+					<span class="btn-blob"></span>
+				</button>
+			</div>
+		</div>
+
+		<div class="flip-container oculta" id="quiz-wrapper">
+			<div class="flipper" id="flipper-card">
+				
+				<div class="glass-panel quiz-panel front" data-tilt data-tilt-max="3" data-tilt-speed="1000" data-tilt-perspective="1500">
+					<div class="quiz-header parallax-element" data-z="30">
+						<h3 id="texto-nivel">Nivel: Fácil</h3>
+						<span id="progreso-texto" class="badge-deep">1 / 15</span>
+					</div>
+					
+					<h2 id="texto-pregunta" class="parallax-element" data-z="50">Cargando matriz...</h2>
+					
+					<button id="btn-leer-todo" class="btn-voice-deep parallax-element" data-z="40" onclick="leerPreguntaYOpciones()">
+						<span class="icon">🔊</span> Escuchar Pregunta y Opciones
+					</button>
+					
+					<div class="image-container deep-image parallax-element" data-z="20">
+						<img id="imagen-simbolo" src="" alt="Símbolo Patrio">
+					</div>
+
+					<div class="opciones-container parallax-element" id="opciones-container" data-z="60">
+						</div>
+				</div>
+
+				<div class="glass-panel quiz-panel back">
+					<h2 class="layers-title" data-text="Siguiente Fase">
+						<span class="layer-1">Siguiente Fase</span>
+					</h2>
+					<p>Sincronizando base de datos...</p>
+				</div>
+			</div>
+		</div>
+
+		<div id="screen-results" class="glass-panel results-panel oculta" data-tilt data-tilt-max="5">
+			<h2 class="layers-title" data-text="Evaluación Fin">
+				<span class="layer-1">Evaluación Fin</span>
+			</h2>
+			<div class="result-score">
+				<span id="puntaje-final">0</span>
+				<span class="total-questions">/ 15</span>
+			</div>
+			<p id="mensaje-final">Procesando rendimiento...</p>
+			<button id="btn-restart" class="btn-morph" onclick="location.reload()">
+				<span class="btn-text">Reiniciar Matrix</span>
+				<span class="btn-blob"></span>
+			</button>
+		</div>
+
+	</div>
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+	<script src="script.js"></script>
+</body>
+</html>
